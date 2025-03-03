@@ -2,26 +2,8 @@
 
 require __DIR__."/inc/all.inc.php";
 
-$kabul=new WorldCityModel();
-$kabul->city='Kabul';
-$kabul->country='Afghanistan';
-$kabul->population=4273156;
-
-$berlin=new WorldCityModel();
-$berlin->city='Berlin';
-$berlin->country='Germany';
-$berlin->population=2000000;
-
-$nyc=new WorldCityModel();
-$nyc->city='New York City';
-$nyc->country='USA';
-$nyc->population=8000000;
-
-$entries=[
-  $kabul,
-  $berlin,
-  $nyc,
-];
+$worldCityReopsitory=new WorldCityRepository($pdo);
+$entries=$worldCityReopsitory->fetch();
 
 render("index.view",[
   'entries'=>$entries]);

@@ -5,7 +5,8 @@ try{
     PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION
   ]);
 }catch(PDOException $e){
-  die('Error: '.$e->getMessage());
+  echo "A problem occured with the database connection...";
+  die();
 }
 
 ?>
