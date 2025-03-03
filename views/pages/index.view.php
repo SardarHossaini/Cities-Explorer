@@ -4,7 +4,7 @@
 <ul>
   <?php foreach($entries AS $city): ?>
     <li>
-      <?= e($city->city); ?> (<?= e($city->country) ?>) 
+      <a href="city.php?<?php echo http_build_query(['id'=>$city->id]) ?>"><?= e($city->city); ?> (<?= e($city->country) ?>)</a> 
     </li>
   <?php endforeach ?>
 </ul>

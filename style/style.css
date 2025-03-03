@@ -39,6 +39,14 @@ header p {
   margin: 5px 0;
   font-size: 18px;
 }
+.index-view ul li a {
+  color: black;
+  text-decoration: none;
+}
+.index-view ul li a:hover {
+  text-decoration: underline;
+  color: rgba(34, 106, 251, 0.754);
+}
 .city-view {
   display: flex;
   flex-direction: column;
@@ -47,4 +55,13 @@ header p {
 }
 .city-view h1 {
   margin-bottom: 10px;
+}
+table tr td {
+  padding: 5px;
+  font-size: 17px;
+  border: 2px solid #ccc;
+}
+table {
+  border: 1px solid #ccc;
+  padding: 0;
 }
