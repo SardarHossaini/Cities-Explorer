@@ -6,5 +6,10 @@ $id=(int) ($_GET['id'] ?? 0);
 $worldCityReopsitory=new WorldCityRepository($pdo);
 $city=$worldCityReopsitory->fetchById($id);
 
+if(empty($city)){
+  header('Location: index.php');
+  die();
+}
+
 render("city.view",[
   'city'=>$city]);

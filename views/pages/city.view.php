@@ -1,3 +1,32 @@
+<?php
+/**
+* @var WorldCityModel $city
+*/
+?>
 <div class="city-view">
   <h1>City: <?= e($city->city) ?> (<?= e($city->country) ?>)</h1>
+  <table>
+    <tbody>
+      <tr>
+        <td>City name:</td>
+        <td><?= e($city->city) ?></td>
+      </tr>
+      <tr>
+        <td>City name (as):</td>
+        <td><?= e($city->cityAscii) ?></td>
+      </tr>
+      <tr>
+        <td>Country:</td>
+        <td><?= e($city->country) ?></td>
+      </tr>
+      <tr>
+        <td>ISO2 code of country:</td>
+        <td><?= e($city->iso2) ?></td>
+      </tr>
+      <tr>
+        <td>Population:</td>
+        <td><?= e($city->population) ?></td>
+      </tr>
+    </tbody>
+  </table>
 </div>

@@ -4,7 +4,7 @@ declare(strict_types=1);
 class WorldCityRepository{
   public function __construct(private PDO $pdo){}
 
-  public function fetchById(int $id) :WorldCityModel{
+  public function fetchById(int $id) : ?WorldCityModel{
     $stsm=$this->pdo->prepare("SELECT * FROM `worldcities` WHERE `worldcities`.`id`=:id");
     $stsm->bindValue(":id",$id);
     $stsm->execute();
