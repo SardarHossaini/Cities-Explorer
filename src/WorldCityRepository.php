@@ -1,33 +1,32 @@
 <?php
+declare(strict_types=1);
 
 class WorldCityRepository{
   public function __construct(private PDO $pdo){}
 
   public function fetch():array{
-    $stsm=$this->pdo->prepare("SELECT `id`, `city`, `lat`, `lng`, 
-    `country`, `iso2`, `iso3`, `capital`, `population` FROM 
+    $stsm=$this->pdo->prepare("SELECT * FROM 
     `worldcities` ORDER BY population DESC LIMIT 10");
     $stsm->execute();
-    $model=[];
+    $models=[];
     $entries=$stsm->fetchAll(PDO::FETCH_ASSOC);
     
     foreach($entries AS $entry){
-      $model[]=new WorldCityModel(
+      $models[]=new WorldCityModel(
         $entry['id'],
         $entry['city'],
-        $entry['cityAscii'],
-        $entry['lat'],
-        $entry['lng'],
+        $entry['city_ascii'],
+        (float) $entry['lat'],
+        (float) $entry['lng'],
         $entry['country'],
         $entry['iso2'],
         $entry['iso3'],
-        $entry['adminName'],
+        $entry['admin_name'],
         $entry['capital'],
         $entry['population']
       );
     }
-
-    return $entries;
+    return $models;
   }
 
   // public function fetch():array{
