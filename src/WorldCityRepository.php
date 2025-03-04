@@ -4,13 +4,8 @@ declare(strict_types=1);
 class WorldCityRepository{
   public function __construct(private PDO $pdo){}
 
-  public function fetchById(int $id) : ?WorldCityModel{
-    $stsm=$this->pdo->prepare("SELECT * FROM `worldcities` WHERE `worldcities`.`id`=:id");
-    $stsm->bindValue(":id",$id);
-    $stsm->execute();
-    $entry=$stsm->fetch(PDO::FETCH_ASSOC);
-    if(!empty($entry)){
-      return new WorldCityModel(
+  private function arrayToModel(array $entry):WorldCityModel{
+    return new WorldCityModel(
         $entry['id'],
         $entry['city'],
         $entry['city_ascii'],
@@ -23,6 +18,15 @@ class WorldCityRepository{
         $entry['capital'],
         $entry['population']
       );
+  }
+
+  public function fetchById(int $id) : ?WorldCityModel{
+    $stsm=$this->pdo->prepare("SELECT * FROM `worldcities` WHERE `worldcities`.`id`=:id");
+    $stsm->bindValue(":id",$id);
+    $stsm->execute();
+    $entry=$stsm->fetch(PDO::FETCH_ASSOC);
+    if(!empty($entry)){
+      return $this->arrayToModel($entry);
     }else{
       return null;
     }
@@ -38,19 +42,7 @@ class WorldCityRepository{
     $entries=$stsm->fetchAll(PDO::FETCH_ASSOC);
   
     foreach($entries AS $entry){
-      $models[]=new WorldCityModel(
-        $entry['id'],
-        $entry['city'],
-        $entry['city_ascii'],
-        (float) $entry['lat'],
-        (float) $entry['lng'],
-        $entry['country'],
-        $entry['iso2'],
-        $entry['iso3'],
-        $entry['admin_name'],
-        $entry['capital'],
-        $entry['population']
-      );
+      $models[]=$this->arrayToModel($entry);
     }
     return $models;
   }
