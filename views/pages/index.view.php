@@ -13,7 +13,7 @@
 <?php 
 $totalPage=($pagination['count']-3)/$pagination['prePage'];
 $helfTotal=($totalPage-1)/2;
-var_dump($helfTotal);
+
 ?>
 <div class="pagination">
   <?php if($pagination['page']>1): ?>
@@ -25,7 +25,7 @@ var_dump($helfTotal);
   <?php if($pagination['page']<$helfTotal): ?>
     <a href="index.php?<?php echo http_build_query(['page'=>$pagination['page']]) ?>"><?= $pagination['page'] ?></a>
   <?php endif ?>
-  <a>......</a>
+  <span>- - - - </span>
   <?php if($pagination['page']>=$helfTotal): ?>
     <a href="index.php?<?php echo http_build_query(['page'=>$pagination['page']]) ?>"><?= $pagination['page'] ?></a>
   <?php endif ?>

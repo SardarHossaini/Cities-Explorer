@@ -25,6 +25,10 @@
         <td><?= e($city->country) ?></td>
       </tr>
       <tr>
+        <td>Flag of country:</td>
+        <td><?= e($city->getFlag()) ?></td>
+      </tr>
+      <tr>
         <td>ISO2 code of country:</td>
         <td><?= e($city->iso2) ?></td>
       </tr>
