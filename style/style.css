@@ -105,3 +105,20 @@ table {
 .pagination span {
   font-size: 18px;
 }
+input {
+  display: block;
+  width: auto;
+  padding: 5px;
+  font-size: 17px;
+  margin: 4px 0 8px 0;
+}
+label {
+  font-size: 17px;
+}
+input#submit {
+  width: 100%;
+  background-color: rgba(34, 106, 251, 0.754);
+  border: 1px solid grey;
+  border-radius: 5px;
+  color: white;
+}

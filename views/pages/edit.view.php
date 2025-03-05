@@ -16,7 +16,7 @@
   <input type="number" name="population" id="population" value="<?php echo e($city->population) ?>" require>
 
   <br>
-  <input type="submit" value="Submit">
+  <input type="submit" value="Submit" id="submit">
 
   
 </form>
