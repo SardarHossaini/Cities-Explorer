@@ -8,7 +8,6 @@
 </style>
 <div class="city-view">
   <h1>City: 
-    <?= e($city->getFlag()); ?>
     <?= e($city->getCityWithCountry()); ?>
   </h1>
   <table>
