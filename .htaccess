@@ -1,0 +1,6 @@
+<FilesMatch "^(edit.php\city.php)$">
+  AuthName "Sardar Hossaini"
+  AuthType Basic
+  AuthUserFile .htpasswd
+  Require valid-user
+</FilesMatch>
