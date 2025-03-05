@@ -47,6 +47,33 @@ class WorldCityRepository{
     return $models;
   }
 
+  public function paginate(int $page,int $prePage=15):array{
+    $page=max(1,$page);
+    $stsm=$this->pdo->prepare("SELECT * 
+    FROM `worldcities` 
+    ORDER BY population DESC 
+    LIMIT :limit OFFSET :offset");
+    $stsm->bindValue(":limit",$prePage,PDO::PARAM_INT);
+    $stsm->bindValue(":offset",($page-1)*$prePage,PDO::PARAM_INT);
+    $stsm->execute();
+
+    $models=[];
+
+    $entries=$stsm->fetchAll(PDO::FETCH_ASSOC);
+  
+    foreach($entries AS $entry){
+      $models[]=$this->arrayToModel($entry);
+    }
+    return $models;
+  }
+
+  public function count(){
+    $stsm=$this->pdo->prepare("SELECT COUNT(*) AS `count` FROM `worldcities`");
+    $stsm->execute();
+    $result=$stsm->fetch(PDO::FETCH_ASSOC);
+    return $result['count'];
+  }
+
   // public function fetch():array{
   //   var_dump($this->pdo);
 
