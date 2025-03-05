@@ -38,7 +38,7 @@ if(!empty($_POST)){
   die();
 }
 
-var_dump(password_hash('password',PASSWORD_BCRYPT));
+// var_dump(password_hash('password',PASSWORD_BCRYPT));
 
 render("edit.view",[
   'city'=>$model]);

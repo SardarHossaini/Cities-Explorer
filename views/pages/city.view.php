@@ -38,4 +38,5 @@
       </tr>
     </tbody>
   </table>
+  <a href="edit.php?<?php echo http_build_query(['id'=>$city->id])?>" class="edit">Edit</a>
 </div>
