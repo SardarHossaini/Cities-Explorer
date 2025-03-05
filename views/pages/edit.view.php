@@ -1,5 +1,5 @@
 <div class="index-view">
-  <form action="edit.php" method="post">
+  <form action="edit.php?<?php echo http_build_query(['id'=>$city->id]); ?>" method="POST">
   <label for="city">City:</label>
   <input type="text" name="city" id="city" value="<?php echo e($city->city) ?>" require>
 
@@ -17,7 +17,5 @@
 
   <br>
   <input type="submit" value="Submit" id="submit">
-
-  
 </form>
 </div>

@@ -74,6 +74,24 @@ class WorldCityRepository{
     return $result['count'];
   }
 
+  public function update($id, $properties) :WorldCityModel{
+    $stsm=$this->pdo->prepare("UPDATE `worldcities` SET 
+    `city`= :city ,
+    `city_ascii`= :cityAscii, 
+    `country`=:country ,
+    `iso2`=:iso2 ,
+    `population`=:population WHERE `id`=:id");
+    $stsm->bindValue(':city',$properties['city']);
+    $stsm->bindValue(':cityAscii',$properties['cityAscii']);
+    $stsm->bindValue(':country',$properties['country']);
+    $stsm->bindValue(':iso2',$properties['iso2']);
+    $stsm->bindValue(':population',$properties['population']);
+    $stsm->bindValue(':id',$id);
+    $stsm->execute();
+
+    return $this->fetchById($id);
+  }
+
   // public function fetch():array{
   //   var_dump($this->pdo);
 
