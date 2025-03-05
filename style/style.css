@@ -53,6 +53,7 @@ header p {
   align-items: center;
   margin-top: 20px;
 }
+/* 
 .city-view h1 {
   margin-bottom: 10px;
 }
@@ -64,4 +65,28 @@ table tr td {
 table {
   border: 1px solid #ccc;
   padding: 0;
+} */
+
+.city-view table {
+  width: auto;
+  max-width: 100%;
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+.city-view table,
+.city-view th,
+.city-view td {
+  border: 1px solid #ddd;
+}
+.city-view th,
+.city-view td {
+  padding: 8px;
+  text-align: left;
+}
+.city-view tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+.city-view th {
+  background-color: #4caf50;
+  color: white;
 }

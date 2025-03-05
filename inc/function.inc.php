@@ -24,3 +24,14 @@ function get_alphabet(){
   }
   return $letter;
 }
+
+// added flag of country
+function get_flag_for_country(string $iso2) :string{
+  $iso2=strtolower($iso2);
+  if(strlen($iso2)!==2){
+    return $iso2;
+  }
+  return (mb_chr(127462+ord($iso2[0])-ord('a')).   
+          mb_chr(127462+ord($iso2[1])-ord('a'))
+        );
+}
